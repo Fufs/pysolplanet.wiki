@@ -5,6 +5,7 @@ Available Scripts:<br/>
 `/wlanget.cgi` - get WLAN details<br/>
 Query strings:
 - `info`*
+  Values:
   - `1` - AP mode details for configuration
     JSON keys:
     - `mode` - mode for which details are given (`"mode": "AP"`)
@@ -19,13 +20,29 @@ Query strings:
     - `ip` - ip of the stick
     - `gtw` - gateway
     - `msk` - network mask
+  - `3` - STATION (router) mode cut-down details for local access
+    JSON keys:
+    - `mode` - mode for which details are given (`"mode": "STATION"`)
+    - `ip` - ip of the stick
+    - `gtw` - gateway
+    - `msk` - network mask
+  - `4` - Wi-Fi networks scan
+    JSON keys:
+    - `num` - number of available Wi-Fi networks
+    - `wif` - list of available networks. Each item in a list is a JSON string with the following keys:
+      - `sid` - SSID of the network
+      - `shr` - Signal strength of the network
 
 ***
 
 `/getdev.cgi` - get device details
 
 Query strings:
-- device
+- `device`
+  Values:
+  - `0` (default) - the Wi-Fi stick
+  - `1` - TBD; 
+  - `2` and bigger - Inverters  
 
 
 
