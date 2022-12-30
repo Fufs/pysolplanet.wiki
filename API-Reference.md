@@ -41,10 +41,11 @@ Query strings:
 - `device`
   Values:
   - `0` (default) - the Wi-Fi stick
-  - `1` - TBD; 
-  - `2` and bigger - Inverters  
-
-
+  - `1` - TBD; request timeouts
+  - `2` - inverters
+  - `3` - TBD
+  - `4` - TBD
+  - `5` and bigger - the Wi-Fi stick (same as 0)
 
 `/getdevdata.cgi` - get data served by device
 
