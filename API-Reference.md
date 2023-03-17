@@ -52,7 +52,7 @@ Query strings:
       - `msw` - ?
       - `ssw` - Software version of ??
       - `tsw` - Software version of ??
-      - `pac` - 
+      - `pac` - Provisional Acceptance Certificate ??
       - `etd` - Energy today, one decimal. 309 is 30,9kWh
       - `eto` - Energy total, one decimal. 309 is 30,9kWh
       - `err` - ?
