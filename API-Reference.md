@@ -1,18 +1,19 @@
 Available Scripts:<br/>
 (*reqiured)
-
 ***
 `/wlanget.cgi` - get WLAN details<br/>
 Query strings:
 - `info`*
   Values:
   - `1` - AP mode details for configuration
+
     JSON keys:
     - `mode` - mode for which details are given (`"mode": "AP"`)
     - `sid` - SSID
     - `psw` - Wi-Fi password (should be the same as registration key)
     - `ip` - ip of the stick
   - `2` - STATION (router) mode details for local access
+
     JSON keys:
     - `mode` - mode for which details are given (`"mode": "STATION"`)
     - `sid` - SSID
@@ -21,20 +22,20 @@ Query strings:
     - `gtw` - gateway
     - `msk` - network mask
   - `3` - STATION (router) mode cut-down details for local access
+
     JSON keys:
     - `mode` - mode for which details are given (`"mode": "STATION"`)
     - `ip` - ip of the stick
     - `gtw` - gateway
     - `msk` - network mask
   - `4` - Wi-Fi networks scan
+
     JSON keys:
     - `num` - number of available Wi-Fi networks
     - `wif` - list of available networks. Each item in a list is a JSON string with the following keys:
       - `sid` - SSID of the network
       - `shr` - Signal strength of the network
-
 ***
-
 `/getdev.cgi` - get device details
 
 Query strings:
@@ -43,6 +44,7 @@ Query strings:
   - `0` (default) - the Wi-Fi stick
   - `1` - TBD; request timeouts
   - `2` - Inverter information
+
     JSON keys:
     - `num` - Number of inverters (not verified) 
     - `inv` - List of inverter
@@ -60,6 +62,7 @@ Query strings:
       - `cmv` - ?
       - `mty` - ?
   - `3` - System information
+
     JSON keys:
     - `mod` - ?
     - `enb` - ?
@@ -73,9 +76,8 @@ Query strings:
     - `meter_pac` - ?
   - `4` - TBD
   - `5` and bigger - the Wi-Fi stick (same as 0)
-
+***
 `/getdevdata.cgi` - get data served by device
-
 Query strings:
 - sn*
   Values:
@@ -83,6 +85,7 @@ Query strings:
 - device*
   Values:
   - `2` - inverters
+
     JSON keys:
     - `flg` - ? 
     - `tim` - Time and date, eg. `20230316115346`
@@ -111,3 +114,45 @@ Query strings:
     - `ipv` - List of DC PV Current 
       - [0] - VC Current PV1 string, one decimal. E.g. 1638 is 163.8A
       - [1] - VC Current PV1 string, one decimal. E.g. 1638 is 163.8A
+  - `3` - ??
+
+    JSON keys:
+    - `flg` - ? 
+    - `tim` - ? 
+    - `pac` - ? 
+    - `itd` - ? 
+    - `otd` - ? 
+    - `iet` - ? 
+    - `oet` - ? 
+    - `mod` - ? 
+    - `enb` - ? 
+  - `4` - ??
+
+    JSON keys:
+    - `flg` - ? 
+    - `ppv` - ? 
+    - `etdpv` - ? 
+    - `etopv` - ? 
+    - `cst` - ? 
+    - `bst` - ? 
+    - `eb1` - ? 
+    - `wb1` - ? 
+    - `vb` - ? 
+    - `cb` - ? 
+    - `pb` - ? 
+    - `tb` - ? 
+    - `soc` - ? 
+    - `soh` - ? 
+    - `cli` - ? 
+    - `clo` - ? 
+    - `ebi` - ? 
+    - `ebo` - ? 
+    - `eaci` - ? 
+    - `eaco` - ? 
+    - `vesp` - ? 
+    - `cesp` - ? 
+    - `fesp` - ? 
+    - `pesp` - ? 
+    - `rpesp` - ? 
+    - `etdesp` - ? 
+    - `etoesp` - ? 
