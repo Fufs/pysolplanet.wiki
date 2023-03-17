@@ -96,7 +96,7 @@ Query strings:
     - `qac` - ? 
     - `eto` - Energy total, one decimal. 309 is 30,9kWh
     - `etd` - Energy today, one decimal. 309 is 30,9kWh
-    - `hto` - ? 
+    - `hto` - Total Running time, hours
     - `pf` - Power Factor 
     - `wan` - ? 
     - `err` - ? 
