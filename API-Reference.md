@@ -42,13 +42,69 @@ Query strings:
   Values:
   - `0` (default) - the Wi-Fi stick
   - `1` - TBD; request timeouts
-  - `2` - inverters
-  - `3` - TBD
+  - `2` - Inverter information
+    - `num` - Number of inverters (not verified) 
+    - `inv` - List of inverter
+      - `isn` - Serial number of inverter. Used as input in subsequent requests (`getdevdata.cgi?device=2&sn=XXX`)
+      - `add` - ?
+      - `safety` - ?
+      - `rate` - ?
+      - `msw` - ?
+      - `ssw` - Software version of ??
+      - `tsw` - Software version of ??
+      - `pac` - 
+      - `etd` - Energy today, one decimal. 309 is 30,9kWh
+      - `eto` - Energy total, one decimal. 309 is 30,9kWh
+      - `err` - ?
+      - `cmv` - ?
+      - `mty` - ?
+  - `3` - System information
+    - `mod` - ?
+    - `enb` - ?
+    - `exp_m` - ?
+    - `regulate` - ?
+    - `target_PF` - ?
+    - `abs` - ?
+    - `abs_offset` - ?
+    - `total_pac` - Current total power
+    - `total_fac` - Installed total power
+    - `meter_pac` - ?
   - `4` - TBD
   - `5` and bigger - the Wi-Fi stick (same as 0)
 
 `/getdevdata.cgi` - get data served by device
 
 Query strings:
-- device*
 - sn*
+  Values:
+   Value picked from `/getdev.cgi?device=2` `isn` parameter
+- device*
+  Values:
+  - `2` - inverters
+    - `flg` - ? 
+    - `tim` - Time and date, eg. `20230316115346`
+    - `tmp` - Temperature, one decimal. E.g. 268 is 26.8
+    - `fac` - Current Final Acceptance Certificate value, two decimals. E.g. 4993 is 49.93W
+    - `pac` - Current Provisional Acceptance Certificate value, two decimals. E.g. 4993 is 49.93W
+    - `sac` - ? 
+    - `qac` - ? 
+    - `eto` - Energy total, one decimal. 309 is 30,9kWh
+    - `etd` - Energy today, one decimal. 309 is 30,9kWh
+    - `hto` - ? 
+    - `pf` - Power Factor 
+    - `wan` - ? 
+    - `err` - ? 
+    - `vac` - List of AC voltage, 3-phases 
+      - [0] - AC voltage phase 1, one decimal. E.g. 2407 is 240.7V
+      - [1] - AC voltage phase 2, one decimal. E.g. 2407 is 240.7V 
+      - [2] - AC voltage phase 3, one decimal. E.g. 2407 is 240.7V 
+    - `iac` - List of AC current, 3-phases 
+      - [0] - AC current phase 1, one decimal. E.g. 121 is 12.1A
+      - [1] - AC current phase 2, one decimal. E.g. 121 is 12.1A 
+      - [2] - AC current phase 3, one decimal. E.g. 121 is 12.1A
+    - `vpv` - List of DC PV Voltage
+      - [0] - VC Voltage PV1 string, one decimal. E.g. 5848 is 584.8V
+      - [1] - VC Voltage PV2 string, one decimal. E.g. 5848 is 584.8V
+    - `ipv` - List of DC PV Current 
+      - [0] - VC Current PV1 string, one decimal. E.g. 1638 is 163.8A
+      - [1] - VC Current PV1 string, one decimal. E.g. 1638 is 163.8A
