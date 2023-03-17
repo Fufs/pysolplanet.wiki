@@ -38,11 +38,12 @@ Query strings:
 `/getdev.cgi` - get device details
 
 Query strings:
-- `device`
+- `device`*
   Values:
   - `0` (default) - the Wi-Fi stick
   - `1` - TBD; request timeouts
   - `2` - Inverter information
+    JSON keys:
     - `num` - Number of inverters (not verified) 
     - `inv` - List of inverter
       - `isn` - Serial number of inverter. Used as input in subsequent requests (`getdevdata.cgi?device=2&sn=XXX`)
@@ -59,6 +60,7 @@ Query strings:
       - `cmv` - ?
       - `mty` - ?
   - `3` - System information
+    JSON keys:
     - `mod` - ?
     - `enb` - ?
     - `exp_m` - ?
@@ -81,6 +83,7 @@ Query strings:
 - device*
   Values:
   - `2` - inverters
+    JSON keys:
     - `flg` - ? 
     - `tim` - Time and date, eg. `20230316115346`
     - `tmp` - Temperature, one decimal. E.g. 268 is 26.8
