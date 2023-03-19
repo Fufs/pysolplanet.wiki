@@ -1,7 +1,7 @@
 Available Scripts:<br/>
 (*reqiured)
 ***
-`/wlanget.cgi` - get WLAN details<br/>
+GET `/wlanget.cgi` - get WLAN details<br/>
 Query strings:
 - `info`*
   Values:
@@ -36,7 +36,7 @@ Query strings:
       - `sid` - SSID of the network
       - `shr` - Signal strength of the network
 ***
-`/getdev.cgi` - get device details
+GET `/getdev.cgi` - get device details
 
 Query strings:
 - `device`*
@@ -52,10 +52,10 @@ Query strings:
       - `add` - ?
       - `safety` - ?
       - `rate` - ?
-      - `msw` - ?
-      - `ssw` - Software version of ??
-      - `tsw` - Software version of ??
-      - `pac` - Provisional Acceptance Certificate ??
+      - `msw` - Master Software Version
+      - `ssw` - Slave Software Version
+      - `tsw` - Security Software Version
+      - `pac` - Current power (Watt)
       - `etd` - Energy today, one decimal. 309 is 30,9kWh
       - `eto` - Energy total, one decimal. 309 is 30,9kWh
       - `err` - ?
@@ -77,7 +77,7 @@ Query strings:
   - `4` - TBD
   - `5` and bigger - the Wi-Fi stick (same as 0)
 ***
-`/getdevdata.cgi` - get data served by device
+GET `/getdevdata.cgi` - get data served by device
 Query strings:
 - sn*
   Values:
@@ -156,3 +156,9 @@ Query strings:
     - `rpesp` - ? 
     - `etdesp` - ? 
     - `etoesp` - ? 
+***
+POST `/fdbg.cgi` - Very likley Modbus read/write bridge
+
+Data strings:
+    JSON keys:
+    - `data` - Modbus registers
