@@ -157,8 +157,7 @@ Query strings:
     - `etdesp` - ? 
     - `etoesp` - ? 
 ***
-POST `/fdbg.cgi` - Very likley Modbus read/write bridge
-
-Data strings:
-    JSON keys:
-    - `data` - Modbus registers
+POST `/fdbg.cgi` - Very likely Modbus read/write bridge
+Content:
+JSON keys:
+- `data` - Modbus registers
