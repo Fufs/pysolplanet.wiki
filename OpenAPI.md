@@ -4,7 +4,7 @@ OpenAPI 3 Specification of API. Use [Swagger.io](https://editor.swagger.io/) to 
 openapi: 3.0.3
 info:
   title: Solplanet WiFi Dongel Local API
-  version: 1.0.0
+  version: 1.0.1
   description: |-
     This is an API that is used to communicate with the Solplanet WiFi dongle
 
@@ -73,6 +73,28 @@ paths:
             type: string
           description: Device serial number, obtained from /getdec.cgi endpoint parameter isn. 
           example: SP00100000000000
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/devicedata_2'
+                  - $ref: '#/components/schemas/devicedata_3'
+                  - $ref: '#/components/schemas/devicedata_4'
+        '404':
+          description: Not found
+  /fdbg.cgi:
+    post:
+      summary: Likley a modbus request
+      requestBody:
+        description: Optional description in *Markdown*
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/fdbg'
       responses:
         '200':
           description: Successful operation
@@ -160,21 +182,22 @@ components:
           example: SP00100000000000
         add :
           type: integer
+          description: Modubus address
           example: 3
         rate :
           description: Installed total capacity
           type: integer
           example: 12000
         msw :
-          description: M? Software Version
+          description: Master Software Version
           type: string
           example: V610-03043-05
         ssw :
-          description: S? Software Version
+          description: Slave Software Version
           type: string
           example: V610-60009-00
         tsw :
-          description: T? Software Version
+          description: Safety Software Version
           type: string
           example: V610-11009-02
         pac :
@@ -264,7 +287,7 @@ components:
           type: integer
           example: 1
         tim :
-          description: Time and date
+          description: Previous update time and date
           type: string
           example: 20230316064453
         tmp:
@@ -276,7 +299,7 @@ components:
           type: integer
           example: 4992
         pac:
-          description: Current Provisional Acceptance Certificate value, two decimals.
+          description: AC Output Power, two decimals.
           type: integer
           example: 1250
         sac:
@@ -294,7 +317,7 @@ components:
           type: integer
           example: 2
         hto:
-          description: Total Running time, hours
+          description: Total running time, hours
           type: integer
           example: 3
         pf:
@@ -320,13 +343,13 @@ components:
             type: integer
             example: [18, 18, 18]
         vpv:
-          description: List of PV string voltage, 2 strings
+          description: List of PV string voltage, 2 decimals
           type: array
           items:
             type: integer
             example: [5860, 0]
         ipv:
-          description: List of PV string current, 2 strings
+          description: List of PV string current, 2 decimals
           type: array
           items:
             type: integer
@@ -451,4 +474,10 @@ components:
         etoesp:
           type: integer
           example: 0
+    fdbg:
+      type: object
+      properties:
+        data:
+          type: string
+          example: 030304000bb8000adbf5
 ```
