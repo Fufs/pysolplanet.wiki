@@ -113,10 +113,10 @@
       - `flg` - flag? 
       - `tim` - Time and date, (`20230316115346` is 2023-03-01 11:53:46) 
       - `tmp` - Temperature, one decimal. E.g. 268 is 26.8
-      - `fac` - Current Final Acceptance Certificate value, two decimals. E.g. 4993 is 49.93W
-      - `pac` - Current Provisional Acceptance Certificate value, two decimals. E.g. 4993 is 49.93W
-      - `sac` - ? 
-      - `qac` - ? 
+      - `fac` - Frequency AC
+      - `pac` - Real power AC (P), E.g. 4993 is 49.93W
+      - `sac` - Apparent Power AC (S)
+      - `qac` - Reactive/Complex Power AC (Q)
       - `eto` - Energy total, one decimal. 309 is 30,9kWh
       - `etd` - Energy today, one decimal. 309 is 30,9kWh
       - `hto` - Total Running time, hours
