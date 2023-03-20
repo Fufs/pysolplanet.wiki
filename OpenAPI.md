@@ -4,7 +4,7 @@ OpenAPI 3 Specification of API. Use [Swagger.io](https://editor.swagger.io/) to 
 openapi: 3.0.3
 info:
   title: Solplanet WiFi Dongel Local API
-  version: 1.0.1
+  version: 1.0.2
   description: |-
     This is an API that is used to communicate with the Solplanet WiFi dongle
 
@@ -38,10 +38,10 @@ paths:
       parameters:
         - in: query
           name: device
-          required: true
+          required: false
           schema:
-            enum: [2, 3, 4]
-          description: Device request. 
+            enum: [0, 2, 3, 4]
+          description: Device request. Omitting the parameter defaults the request to 0
           example: 2
       responses:
         '200':
@@ -201,7 +201,7 @@ components:
           type: string
           example: V610-11009-02
         pac :
-          description: Provisional Acceptance Certificate
+          description: Real Power AC (Watt)
           type: integer
           example: 520
         etd :
@@ -242,11 +242,11 @@ components:
           type: integer
           example: 0
         total_pac:
-          description: Current power (Watt))
+          description: Current Real power (Watt)
           type: integer
           example: 0
         total_fac:
-          description: Installed power (Watt))
+          description: ?? Appears to contain installed power ??
           type: integer
           example: 0
         meter_pac:
@@ -295,17 +295,19 @@ components:
           type: integer
           example: 105
         fac:
-          description: Current Final Acceptance Certificate value, two decimals.
+          description: Frequency AC, two decimals.
           type: integer
           example: 4992
         pac:
-          description: AC Output Power, two decimals.
+          description: Real power AC (P), two decimals.
           type: integer
           example: 1250
         sac:
+          description: Apparent Power AC (S), two decimals.
           type: integer
           example: 1250
         qac:
+          description: Reactive/Complex Power AC (Q), two decimals.
           type: integer
           example: 0
         eto:
