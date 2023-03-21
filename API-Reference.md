@@ -23,7 +23,7 @@
       JSON keys:
       - `mode` - mode for which details are given (`"mode": "STATION"`)
       - `sid` - SSID
-      - `shr` - Signal strength (dBm)
+      - `shr` - Signal strength (<u>zero-precision</u>, dBm)
       - `ip` - ip of the stick
       - `gtw` - gateway
       - `msk` - network mask
@@ -44,7 +44,7 @@
         
         JSON keys:
         - `sid` - SSID
-        - `shr` - Signal strength (dBm)
+        - `shr` - Signal strength (<u>zero-precision</u>, dBm)
 
 <br/>
 
@@ -78,7 +78,7 @@
         - `eto` - Energy produced total (<u>single-precision</u>, kWh)
         - `etd` - Energy produced today (<u>single-precision</u>, kWh)
         - `err` - Errors thrown by the inverter
-        - `cmv` - ?
+        - `cmv` - cm version?
         - `mty` - ?
 
     - `3` - System information
