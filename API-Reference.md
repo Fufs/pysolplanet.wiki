@@ -1,7 +1,7 @@
 ### Legend
-- "*" - reqiured
-- "?" - unknown or unsure
-- "<u>x-precision</u>" - How many digits after the radix are appended to the value; divide int by 10^x to get the correct float (eg. <u>single-precision</u> 309 is 30.9, <u>double-precision</u> 4993 is 49.93)
+- **\*** - reqiured
+- **?** - unknown or unsure
+- **<u>x-precision</u>** - How many digits after the radix are appended to the value; divide int by 10^x to get the correct float (eg. <u>single-precision</u> 309 is 30.9, <u>double-precision</u> 4993 is 49.93)
 
 ### Available scripts
 - #### GET `/wlanget.cgi` - get WLAN details <br/>
