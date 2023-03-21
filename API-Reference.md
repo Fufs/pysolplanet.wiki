@@ -1,6 +1,11 @@
-# Available Scripts:
-(*reqiured)
-- GET `/wlanget.cgi` - get WLAN details <br/>
+# Scripts
+### Legend:
+- "*" - reqiured
+- "?" - unknown or unsure
+- "<u>x-precision</u>" - How many digits after the radix are appended to the value; divide int by 10^x to get the correct float (eg. <u>single-precision</u> 309 is 30.9, <u>double-precision</u> 4993 is 49.93)
+
+### Available scripts:
+- #### GET `/wlanget.cgi` - get WLAN details <br/>
 
   Query strings:
   - `info`* <br/>
@@ -19,7 +24,7 @@
       JSON keys:
       - `mode` - mode for which details are given (`"mode": "STATION"`)
       - `sid` - SSID
-      - `shr` - Signal strength in dBm
+      - `shr` - Signal strength (dBm)
       - `ip` - ip of the stick
       - `gtw` - gateway
       - `msk` - network mask
@@ -36,42 +41,43 @@
 
       JSON keys:
       - `num` - number of available Wi-Fi networks
-      - `wif` - list of available networks. Each item in a list is a JSON string with the following keys:
-      - `sid` - SSID of the network
-      - `shr` - Signal strength of the network
+      - `wif` - list of available networks <br/>
+        
+        JSON keys:
+        - `sid` - SSID
+        - `shr` - Signal strength (dBm)
 
 <br/>
 
-- GET `/getdev.cgi` - get device details
+- #### GET `/getdev.cgi` - get device details
 
   Query strings:
-  - `device`* <br/>
+  - `device` <br/>
 
     Values:
     - `0` (default) - the Wi-Fi stick
 
-      JSON keys:
-      - _**TODO**_
+      JSON keys?
 
-    - `1` - TBD; request timeouts
+    - `1` - ?; request timeouts
 
     - `2` - Inverter information
 
       JSON keys:
-      - `num` - Number of inverters (not verified) 
+      - `num` - Number of inverters?
       - `inv` - List of inverters attached to the dongle
    
         JSON keys:
-        - `isn` - Serial number of inverter. Used as input in subsequent requests (`getdevdata.cgi?device=2&sn=XXX`)
-        - `add` - ?
+        - `isn` - Serial number of inverter. Required for `/getdevdata.cgi`
+        - `add` - Modbus address of the inverter
         - `safety` - ?
         - `rate` - ?
         - `msw` - Master Software Version
         - `ssw` - Slave Software Version
         - `tsw` - Security Software Version
-        - `pac` - Current real power (Watt)
-        - `etd` - Energy today, one decimal. 309 is 30,9kWh
-        - `eto` - Energy total, one decimal. 309 is 30,9kWh
+        - `pac` - Current real power of AC output (<u>double-precision</u>?, W)
+        - `eto` - Energy produced total (<u>single-precision</u>, kWh)
+        - `etd` - Energy produced today (<u>single-precision</u>, kWh)
         - `err` - Errors thrown by the inverter
         - `cmv` - ?
         - `mty` - ?
@@ -80,23 +86,23 @@
 
       JSON keys:
       - `mod` - ?
-      - `enb` - ?
+      - `enb` - enabled?
       - `exp_m` - ?
       - `regulate` - ?
-      - `target_PF` - target power factor the inverter will try to match.
+      - `target_PF` - target power factor the inverter will try to match (<u>single-precision</u>?, unitless)
       - `abs` - ?
       - `abs_offset` - ?
-      - `total_pac` - Current total power
-      - `total_fac` - Installed total power
+      - `total_pac` - Current total real power of AC output? (<u>double-precision</u>?, W)
+      - `total_fac` - Current total frequency AC? (<u>double-precision</u>?, Hz)
       - `meter_pac` - ?
 
-    - `4` - TBD
+    - `4` - ?
 
     - `5` and bigger - the Wi-Fi stick (same as 0)
 
 <br/>
 
-- GET `/getdevdata.cgi` - get data served by device
+- #### GET `/getdevdata.cgi` - get data served by device
 
   Query strings:
   - sn*
@@ -111,82 +117,81 @@
 
       JSON keys:
       - `flg` - flag? 
-      - `tim` - Time and date, (`20230316115346` is 2023-03-01 11:53:46) 
-      - `tmp` - Temperature, one decimal. E.g. 268 is 26.8
-      - `fac` - Frequency AC
-      - `pac` - Real power AC (P), E.g. 4993 is 49.93W
-      - `sac` - Apparent Power AC (S)
-      - `qac` - Reactive/Complex Power AC (Q)
-      - `eto` - Energy total, one decimal. 309 is 30,9kWh
-      - `etd` - Energy today, one decimal. 309 is 30,9kWh
-      - `hto` - Total Running time, hours
-      - `pf` - Power Factor 
+      - `tim` - Time and date, (e.g. `20230316115346` is 2023-03-01 11:53:46) 
+      - `tmp` - Temperature (<u>single-precision</u>, °C?)
+      - `fac` - Frequency AC (<u>double-precision</u>, Hz)
+      - `pac` - Current real power of AC output (<u>double-precision</u>, W)
+      - `sac` - Apparent Power of AC output (<u>double-precision</u>, VA)
+      - `qac` - Reactive/Complex Power AC (<u>double-precision</u>, VAR)
+      - `eto` - Energy produced total (<u>single-precision</u>, kWh)
+      - `etd` - Energy produced today (<u>single-precision</u>, kWh)
+      - `hto` - Total Running time (<u>zero-precision</u>, h)
+      - `pf` - Power Factor (<u>single-precision</u>?, unitless)
       - `wan` - ? 
-      - `err` - ? 
+      - `err` - Errors thrown by the inverter 
       - `vac` - List of AC voltage, 3-phases 
-        - [0] - AC voltage phase 1, one decimal. E.g. 2407 is 240.7V
-        - [1] - AC voltage phase 2, one decimal. E.g. 2407 is 240.7V 
-        - [2] - AC voltage phase 3, one decimal. E.g. 2407 is 240.7V 
+        - [0] - AC voltage phase 1 (<u>single-precision</u>, V RMS)
+        - [1] - AC voltage phase 2 (<u>single-precision</u>, V RMS)
+        - [2] - AC voltage phase 3 (<u>single-precision</u>, V RMS) 
       - `iac` - List of AC current, 3-phases 
-        - [0] - AC current phase 1, one decimal. E.g. 121 is 12.1A
-        - [1] - AC current phase 2, one decimal. E.g. 121 is 12.1A 
-        - [2] - AC current phase 3, one decimal. E.g. 121 is 12.1A
+        - [0] - AC current phase 1 (<u>single-precision</u>, A RMS)
+        - [1] - AC current phase 2 (<u>single-precision</u>, A RMS) 
+        - [2] - AC current phase 3 (<u>single-precision</u>, A RMS)
       - `vpv` - List of DC PV Voltage
-        - [0] - VC Voltage PV1 string, one decimal. E.g. 5848 is 584.8V
-        - [1] - VC Voltage PV2 string, one decimal. E.g. 5848 is 584.8V
+        - [0] - VC Voltage PV1 string (<u>single-precision</u>, V)
+        - [1] - VC Voltage PV2 string (<u>single-precision</u>, V)
       - `ipv` - List of DC PV Current 
-         - [0] - VC Current PV1 string, one decimal. E.g. 1638 is 163.8A
-        - [1] - VC Current PV1 string, one decimal. E.g. 1638 is 163.8A
+        - [0] - VC Current PV1 string (<u>single-precision</u>, A)
+        - [1] - VC Current PV2 string (<u>single-precision</u>, A)
 
     - `3` - ??
 
       JSON keys:
-      - `flg` - ? 
-      - `tim` - ? 
-      - `pac` - ? 
-      - `itd` - ? 
-      - `otd` - ? 
-      - `iet` - ? 
-      - `oet` - ? 
+      - `flg` - flag? 
+      - `tim` - Time and date, (e.g. `20230316115346` is 2023-03-01 11:53:46) 
+      - `pac` - Current real power of AC output (<u>double-precision</u>, W) 
+      - `itd` - input td (today perhaps)?  
+      - `otd` - output td (today perhaps)? 
+      - `iet` - input et (enery total perhaps)? 
+      - `oet` - output et (enery total perhaps)? 
       - `mod` - ? 
       - `enb` - ? 
 
     - `4` - ??
 
       JSON keys:
-      - `flg` - ? 
-      - `ppv` - ? 
-      - `etdpv` - ? 
-      - `etopv` - ? 
+      - `flg` - flag? 
+      - `ppv` - power pv? 
+      - `etdpv` - energy today pv? 
+      - `etopv` - energy total pv? 
       - `cst` - ? 
       - `bst` - ? 
       - `eb1` - ? 
       - `wb1` - ? 
-      - `vb` - ? 
-      - `cb` - ? 
-      - `pb` - ? 
-      - `tb` - ? 
+      - `vb` - voltage b? 
+      - `cb` - capacitance b? 
+      - `pb` - power b? 
+      - `tb` - time b? 
       - `soc` - ? 
       - `soh` - ? 
-      - `cli` - ? 
-      - `clo` - ? 
-      - `ebi` - ? 
-      - `ebo` - ? 
-      - `eaci` - ? 
-      - `eaco` - ? 
-      - `vesp` - ? 
-      - `cesp` - ? 
-      - `fesp` - ? 
-      - `pesp` - ? 
-      - `rpesp` - ? 
-      - `etdesp` - ? 
-      - `etoesp` - ? 
+      - `cli` - cl input? 
+      - `clo` - cl output? 
+      - `ebi` - eb input? 
+      - `ebo` - eb output? 
+      - `eaci` - e AC input? 
+      - `eaco` - e AC output? 
+      - `vesp` - voltage esp? 
+      - `cesp` - capacitance esp? 
+      - `fesp` - frequency esp? 
+      - `pesp` - power esp? 
+      - `rpesp` - rp esp? 
+      - `etdesp` - energy today esp? 
+      - `etoesp` - energy total esp? 
 
 <br/>
 
-- POST `/fdbg.cgi` - Very likely Modbus read/write bridge <br/>
-  Content:
-  - ??
+- #### POST `/fdbg.cgi` - Very likely Modbus read/write bridge <br/>
+  Content?
 
   JSON keys:
   - `data` - Modbus registers
