@@ -56,7 +56,12 @@
     Values:
     - `0` (default) - the Wi-Fi stick
 
-      JSON keys?
+      JSON keys:
+      - `psn` - ?
+      - `psn` - ?
+      - `psn` - ?
+      - `psn` - ?
+      - `psn` - ?
 
     - `1` - ?; request timeouts
 
