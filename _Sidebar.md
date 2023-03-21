@@ -1,0 +1,5 @@
+- [Home](https://github.com/Fufs/pysolplanet/wiki)
+- [Wi-Fi Stick](https://github.com/Fufs/pysolplanet/wiki/Wi-FI-Stick)
+  - [Configure device for local access (WIP)](https://github.com/Fufs/pysolplanet/wiki/Configure-device-for-local-access)
+- [API Refrence](https://github.com/Fufs/pysolplanet/wiki/API-Reference)
+  - [OpenAPI refrence (WIP)](https://github.com/Fufs/pysolplanet/wiki/OpenAPI-Refrence)
