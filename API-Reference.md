@@ -57,11 +57,24 @@
     - `0` (default) - the Wi-Fi stick
 
       JSON keys:
-      - `psn` - ?
-      - `psn` - ?
-      - `psn` - ?
-      - `psn` - ?
-      - `psn` - ?
+      - `psn` - Part serial number
+      - `key` - Registration code
+      - `typ` - type of sth?
+      - `nam` - Name of the device
+      - `mod` - Part number
+      - `muf` - Manufacturer
+      - `brd` - board manufacturer?
+      - `hw` - Hardware version
+      - `sw` - Software version
+      - `wsw` - Wireless software version? (value is the pn of the mcu, the alternative being diff mcu or the 4g chip?)
+      - `tim` - Current timestamp
+      - `pdk` - ?
+      - `ser` - serial?
+      - `protocol` - Protocol revision
+      - `host` - Remote host prefix? (Assuming it's a subdomain of the Aiswei's cloud domnain)
+      - `port` - Remote port
+      - `status` - Connection status?
+
 
     - `1` - ?; request timeouts
 
