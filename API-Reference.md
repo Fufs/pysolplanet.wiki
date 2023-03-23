@@ -158,8 +158,8 @@
         - [0] - VC Voltage PV1 string (<u>single-precision</u>, V)
         - [1] - VC Voltage PV2 string (<u>single-precision</u>, V)
       - `ipv` - List of DC PV Current 
-        - [0] - VC Current PV1 string (<u>single-precision</u>, A)
-        - [1] - VC Current PV2 string (<u>single-precision</u>, A)
+        - [0] - VC Current PV1 string (<u>double-precision</u>, A)
+        - [1] - VC Current PV2 string (<u>double-precision</u>, A)
 
     - `3` - ??
 
